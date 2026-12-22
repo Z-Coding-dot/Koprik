@@ -29,35 +29,37 @@ To build a connected digital community where Uzbek people in Afghanistan can:
 
 ## Features
 
-The frontend is being developed with the following features in mind:
+The frontend preview includes these local-first screens and interactions:
 
-| Feature | Description |
-|---|---|
-| Home Feed | Discover and interact with community posts. |
-| Stories | Share and explore temporary moments. |
-| Explore | Discover users, posts, and trending content. |
-| Create Posts | Share photos and written content. |
-| Notifications | Stay updated on social interactions. |
-| User Profiles | Personal profiles, posts, followers, and following. |
-| Messaging | Private conversations and direct messages. |
-| Settings | Manage account preferences and application settings. |
+| Feature       | Description                                                                           |
+| ------------- | ------------------------------------------------------------------------------------- |
+| Home Feed     | Browse mock community posts; like, save, comment inline, and follow.                 |
+| Stories       | Create a local photo story and view, swipe, or tap through stories.                   |
+| Explore       | Search mock people and posts, browse interests, and open the community Reels grid.    |
+| Koprik Reels  | Browse a vertical video feed; like, comment, save, share, follow, and mute locally.   |
+| Create        | Create a photo post or choose a video Reel up to 100 seconds long.                    |
+| Notifications | Browse and mark mock activity as read.                                                |
+| User Profiles | Edit your local profile, explore people, and browse saved posts.                      |
+| Messaging     | Search mock conversations and send local messages.                                    |
+| Settings      | Store local appearance, notification, and privacy preferences.                        |
 
-*Features are being implemented progressively. Not all features are currently available.*
+_Authentication, messages, and social actions are frontend mock interactions. There is no server or real account service yet._
 
 ## Technology Stack
 
 Koprik is built using modern mobile development technologies.
 
-| Technology | Purpose |
-|---|---|
-| React Native | Cross-platform mobile development |
-| Expo | Development and application tooling |
-| TypeScript | Type safety and maintainability |
-| Expo Router | File-based navigation |
-| NativeWind | Tailwind CSS-style styling |
-| React Native Reanimated | Native animations |
-| React Native Gesture Handler | Gesture interactions |
-| Zustand | Application state management |
+| Technology                   | Purpose                             |
+| ---------------------------- | ----------------------------------- |
+| React Native                 | Cross-platform mobile development   |
+| Expo                         | Development and application tooling |
+| TypeScript                   | Type safety and maintainability     |
+| Expo Router                  | File-based navigation               |
+| NativeWind                   | Tailwind CSS-style styling          |
+| React Native Reanimated      | Native animations                   |
+| React Native Gesture Handler | Gesture interactions                |
+| Expo Video                   | Reel playback and video previews    |
+| Zustand                      | Application state management        |
 
 ## Language Support
 
@@ -89,28 +91,28 @@ Before getting started, make sure you have installed:
 
 ### Installation
 
-Clone the repository:
+The Expo app lives in `mobile/`. From the repository root, run:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-```
-
-Navigate to the project directory:
-
-```bash
-cd koprik
-```
-
-Install dependencies:
-
-```bash
+cd mobile
 npm install
+npm start
 ```
 
-Start the Expo development server:
+The Expo development server shows a QR code for Expo Go. Press `w` to open the web app. The app is also available through these scripts:
 
 ```bash
-npx expo start
+npm run android
+npm run ios
+npm run web
+```
+
+Quality checks:
+
+```bash
+npm run typecheck
+npm run lint
+npm run format:check
 ```
 
 ### Run on a Device
@@ -128,25 +130,20 @@ You can now develop and preview Koprik directly on your device.
 The project follows a modular and scalable architecture.
 
 ```text
-koprik/
+mobile/
 ├── app/                 # Expo Router screens and layouts
-├── src/
-│   ├── components/      # Reusable UI components
-│   ├── features/        # Feature-specific modules
-│   ├── hooks/           # Custom React hooks
-│   ├── constants/       # Application constants
-│   ├── theme/           # Design tokens and theme
-│   ├── store/           # Application state
-│   ├── types/           # TypeScript definitions
-│   ├── data/            # Mock data
-│   ├── utils/           # Utility functions
-│   └── localization/    # Language configuration
-├── assets/              # Images, icons, and fonts
-├── package.json
-└── README.md
+├── assets/images/       # App icon, in-app logo, and web favicon
+├── src/components/      # Shared UI, navigation, and auth components
+├── src/data/            # Typed mock users, posts, and stories
+├── src/localization/    # English strings and locale setup
+├── src/store/           # Persisted frontend-only Zustand state
+├── src/theme/           # Koprik design tokens
+└── package.json
 ```
 
-*The structure may evolve as development progresses.*
+Brand files keep their intended roles: `icon.png` is the app icon, `logo.png` is used inside Koprik and on the splash screen, and `favicon.png` is used only by the web app.
+
+_The structure may evolve as development progresses._
 
 ## Development Philosophy
 
@@ -163,15 +160,16 @@ Koprik is being developed with an emphasis on:
 
 - [x] Project concept and brand identity
 - [x] Initial technology stack selection
-- [ ] Project initialization and architecture
-- [ ] Design system implementation
-- [ ] Onboarding and authentication interfaces
-- [ ] Home feed and stories
-- [ ] Explore and discovery
-- [ ] User profiles
-- [ ] Notifications
-- [ ] Messaging interface
-- [ ] Frontend interaction and animation refinement
+- [x] Project initialization and architecture
+- [x] Koprik design tokens and reusable UI primitives
+- [x] Onboarding and mock authentication interfaces
+- [x] Home feed and local stories
+- [x] Explore and discovery
+- [x] User profiles and settings
+- [x] Notifications
+- [x] Messaging interface
+- [x] Liquid Glass navigation and native motion
+- [x] Local Koprik Reels discovery, viewer, and video selection
 - [ ] Backend and database integration
 - [ ] Authentication and user management
 - [ ] Uzbek language localization
