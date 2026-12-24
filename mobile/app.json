@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "SILM",
+    "slug": "silm",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/logo/Silm-1024.png",
+    "scheme": "silm",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/logo/Silm-transparent.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "server",
+      "favicon": "./assets/images/logo/Silm-48.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/logo/Silm-transparent.png",
+          "imageWidth": 190,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF"
+        }
+      ],
+      "expo-image",
+      "expo-video",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "SILM uses your photos so you can share moments with your community.",
+          "microphonePermission": false
+        }
+      ],
+      "react-native-compressor"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

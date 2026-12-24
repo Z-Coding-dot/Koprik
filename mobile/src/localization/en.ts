@@ -1,0 +1,15 @@
+export const en = {
+  brand: 'SILM',
+  home: 'Home',
+  explore: 'Explore',
+  create: 'Create',
+  activity: 'Activity',
+  profile: 'Profile',
+  stories: 'Stories from your community',
+  yourStory: 'Your story',
+  seeAll: 'See all',
+  forYou: 'For you',
+  following: 'Following',
+  suggested: 'People you may know',
+  addComment: 'Add a comment…',
+} as const;
